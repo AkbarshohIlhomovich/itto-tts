@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "itto-tts"
+version = "0.1.0"
+description = "Fast Uzbek text-to-speech on a CPU: a native AVX2 engine for Gapiring Edge v2; the voice module of the ITTO AI assistant"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["numpy", "tokenizers<1", "huggingface_hub", "gapiring>=0.2.1,<0.3", "onnx"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Natural Language :: Uzbek",
+]
+
+[project.optional-dependencies]
+ffmpeg = ["imageio-ffmpeg"]
+zig = ["ziglang"]
+test = ["pytest"]
+
+[project.scripts]
+itto-tts = "itto_tts.cli:main"
+
+[project.urls]
+Source = "https://github.com/AkbarshohIlhomovich/itto-tts"
+
+[tool.setuptools]
+packages = ["itto_tts"]
+
+[tool.setuptools.package-data]
+itto_tts = ["libitts.so"]
